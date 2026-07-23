@@ -1,0 +1,11 @@
+{% extends 'myapp/base.html' %}
+{% load static %}
+{% block title %}
+My Project
+{% endblock %}
+{% block background %}background="{% static './myapp/images/firewall.jpg' %}"{% endblock %}
+{% block body %}
+<center>
+    {% comment %} <img src="{% static './myapp/images/bq.jpg' %}" width="600" height="400"> {% endcomment %}
+</center>
+{% endblock %}

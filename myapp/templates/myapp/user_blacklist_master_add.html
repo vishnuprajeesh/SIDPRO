@@ -1,0 +1,42 @@
+{% extends 'myapp/user_base.html' %}
+{% load static %}
+{% block title %}New Blacklist Record{% endblock %}
+{% block body %}
+<center>
+    <h2>New Blacklist Record</h2>
+	<div class="container">
+		{% if msg %}
+		<div class="alert alert-warning alert-dismissible fade show" role="alert">
+  			<strong>{{msg}}..!</strong>
+  			<button type="button" class="close" data-dismiss="alert" aria-label="Close">
+    			<span aria-hidden="true">&times;</span>
+  			</button>
+		</div>
+		{% endif %}
+    <form role="form" name="frm" action="{% url 'user_blacklist_master_add' %}" method="post">
+        {% csrf_token %}
+			<div class="form-group mt-2">
+				<label >Pattern</label>
+	    	<input class="form-control" type="text"  id="pattern" name="pattern" placeholder="pattern" required>
+			</div>
+	  	<div class="form-group mt-2">
+				<label>Action</label>
+
+	      		<select   class="form-control" id="action" name="action"  required>
+					<option>---Select---</option>
+					<option value="block">Block</option>
+					<option value="report">Report</option>
+					<option value="ignore">Ignore</option>
+					
+				</select>
+			</div>
+		<div class="form-group mt-5">
+      		<button type="submit" class="btn btn-primary" id="bt" name="bt">Add</button>
+        	<button type="reset" class="btn btn-primary" id="rt" name="rt">Reset</button>
+		</div>
+	    
+    </form>
+	<!-- {{msg}} -->
+	</div>
+</center>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends 'myapp/user_base.html' %}
+{% load static %}
+{% block title %}New User{% endblock %}
+{% block body %}
+<center>
+    <h1 class="m-2">New User</h1>
+	<div class="container">
+		{% if msg %}
+		<div class="alert alert-warning alert-dismissible fade show" role="alert">
+  			<strong>{{msg}}..!</strong>
+  			<button type="button" class="close" data-dismiss="alert" aria-label="Close">
+    			<span aria-hidden="true">&times;</span>
+  			</button>
+		</div>
+		{% endif %}
+    <form role="form" name="frm" action="{% url 'user_site_user_details_add' %}" method="post">
+        {% csrf_token %}
+				<input type="hidden" class="form-control mt-2" id="site_id" name="site_id" required value="{{site_id}}">
+			
+	  		<div class="form-group mt-2">
+				<label >User Role</label>
+	    		<input type="text" class="form-control mt-2" id="user_role" name="user_role" required placeholder="user_role">
+			</div>
+	  		<div class="form-group mt-5">
+      			<button type="submit" class="btn btn-primary" id="bt" name="bt">Add</button>
+        		<button type="reset" class="btn btn-primary" id="rt" name="rt">Reset</button>
+			</div>
+	    
+    </form>
+	<!-- {{msg}} -->
+	</div>
+</center>
+{% endblock %}

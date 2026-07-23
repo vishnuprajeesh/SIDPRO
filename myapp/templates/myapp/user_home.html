@@ -1,0 +1,9 @@
+{% extends 'myapp/user_base.html' %}
+{% load static %}
+{% block title %}Hello User{% endblock %}
+{% block body %}
+<center>
+        <h1 class="mt-5">Welcome <span class="text-primary">{{ uname}}</span></h1>
+         <img class="m-5" src="{% static './myapp/images/firewall.jpg' %}" width="800" height="500">
+</center>
+{% endblock %}
